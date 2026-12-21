@@ -438,7 +438,7 @@
     function rewardsView() {
         return topBar() + nav() +
             '<div class="km-reward-top"><div class="km-big-ava">' + P.ava + '</div><div><div class="km-card-title">شخصيتي</div>' +
-            '<div class="km-small">' + P.coins + ' 🪙 للصرف · ' + earnedBadges().length + ' badges earned</div></div></div>' +
+            '<div class="km-small">' + P.coins + ' 🪙 للصرف · ' + earnedBadges().length + ' وسام اتحصل عليه</div></div></div>' +
             '<div class="km-group"><div class="km-group-head">شخصيات تقدر تشتريها</div><div class="km-shop">' +
             SHOP.map((s) => {
                 const on = P.ava === s.icon;
@@ -491,17 +491,17 @@
             '<div class="km-fact"><span>الإجابات الصح</span><strong>' + P.correct + '</strong></div>' +
             '<div class="km-fact"><span>نسبة الصح</span><strong>' + accuracy + '%</strong></div>' +
             '<div class="km-fact"><span>أفضل سلسلة</span><strong>' + P.best + '</strong></div>' +
-            '<div class="km-fact"><span>الوحدات اللي خلصت</span><strong>' + UNITS.filter((u) => uState(u.id).done).length + ' of 4</strong></div>' +
+            '<div class="km-fact"><span>الوحدات اللي خلصت</span><strong>' + UNITS.filter((u) => uState(u.id).done).length + ' من ٣</strong></div>' +
             '<div class="km-fact"><span>الاختبار الشامل</span><strong>' + (P.tests.length ? P.tests.join(', ') + ' من ٢٠' : 'لسه مجربتوش') + '</strong></div></div>' +
             '<div class="km-card-title km-mt">نشاط آخر ٧ أيام</div><div class="km-week">' +
             days.map((d) => '<div class="km-week-col"><div class="km-week-bar" style="height:' + (d.n / maxDay) * 100 + '%"></div>' +
                 '<div class="km-week-n">' + d.n + '</div><div class="km-week-label">' + d.label + '</div></div>').join('') + '</div>' +
-            '<div class="km-card-title km-mt">كل وحدة</div><table class="km-table"><thead><tr><th>Unit</th><th>Best</th><th>Answered</th><th>Right</th><th>Parts done</th></tr></thead><tbody>' +
+            '<div class="km-card-title km-mt">كل وحدة</div><table class="km-table"><thead><tr><th>الوحدة</th><th>أفضل</th><th>اتحل</th><th>صح</th><th>الأجزاء</th></tr></thead><tbody>' +
             UNITS.map((u) => {
                 const st = uState(u.id);
                 const total = u.sections.reduce((n, s) => n + s.qs.length, 0);
                 const secsDone = u.sections.filter((s) => (st.sections || {})[s.id]).length;
-                return '<tr><td>Unit ' + u.n + '. ' + esc(u.title) + '</td><td>' + st.best + '/' + total + '</td><td>' + (st.answered || 0) + '</td><td>' + (st.correct || 0) + '</td><td>' + secsDone + ' of ' + u.sections.length + '</td></tr>';
+                return '<tr><td>الوحدة ' + u.n + ': ' + esc(u.title) + '</td><td>' + st.best + '/' + total + '</td><td>' + (st.answered || 0) + '</td><td>' + (st.correct || 0) + '</td><td>' + secsDone + ' من ' + u.sections.length + '</td></tr>';
             }).join('') +
             '</tbody></table>' +
             '<div class="km-card-title km-mt">اللي محتاج شغل</div>' +
