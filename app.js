@@ -140,7 +140,7 @@
         return topBar() + nav() + '<div class="km-chapter-view"><button class="km-link" data-a="go" data-v="home">→ ارجع للوحدات</button>' +
             '<div class="km-chapter-head" style="background:' + u.color + '"><div class="km-chapter-head-icon">' + u.icon + '</div><div>' +
             '<div class="km-chapter-head-title">الوحدة ' + u.n + ': ' + esc(u.title) + '</div>' +
-            '<div class="km-chapter-head-sub">' + esc(u.big) + ' · ' + total + ' questions' + (st.best ? ' · أفضل ' + st.best + '/' + total : '') + '</div></div></div>' +
+            '<div class="km-chapter-head-sub">' + esc(u.big) + ' · ' + total + ' سؤال' + (st.best ? ' · أفضل ' + st.best + '/' + total : '') + '</div></div></div>' +
             u.sections.map((s) => {
                 const ss = secState(u.id, s.id);
                 return '<div class="km-note-card km-sec"><div class="km-sec-head"><span class="km-sec-icon">' + s.icon + '</span>' +
