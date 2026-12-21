@@ -104,10 +104,10 @@
         }
         return topBar() + nav() +
             '<div class="km-hero"><div><div class="km-hero-title">يلا نلعب بالعربي يا كيروس</div>' +
-            '<div class="km-small">' + done + ' من ٤ وحدات خلصت · ' + P.answered + ' سؤال اتحل</div></div>' +
+            '<div class="km-small">' + done + ' من ٣ وحدات خلصت · ' + P.answered + ' سؤال اتحل</div></div>' +
             '<button class="km-btn km-btn-main" data-a="openUnit" data-v="' + next.id + '">' + (done === 0 ? 'ابدأ الوحدة الأولى' : 'كمل الوحدة ' + next.n) + '</button></div>' +
             res +
-            '<div class="km-group"><div class="km-group-label">' + done + ' من ٤ خلصت</div><div class="km-group-head">الوحدات</div>' +
+            '<div class="km-group"><div class="km-group-label">' + done + ' من ٣ خلصت</div><div class="km-group-head">الوحدات</div>' +
             '<div class="km-chapters">' + UNITS.map((u) => {
                 const st = uState(u.id);
                 const total = u.sections.reduce((n, s) => n + s.qs.length, 0);
